@@ -1,5 +1,44 @@
 [
   {
+    "name": "markdown-learning-page",
+    "html_url": "https://github.com/choicespecs/markdown-learning-page",
+    "live_url": "https://choicespecs.github.io/markdown-learning-page/",
+    "description": "Beginner Markdown guide with copyable function documentation and live Mermaid diagrams",
+    "language": "HTML"
+  },
+  {
+    "name": "terminal-config",
+    "html_url": "https://github.com/choicespecs/terminal-config",
+    "description": "",
+    "language": "Shell"
+  },
+  {
+    "name": "neovim-config",
+    "html_url": "https://github.com/choicespecs/neovim-config",
+    "description": "",
+    "language": "Lua"
+  },
+  {
+    "name": "javamap",
+    "html_url": "https://github.com/choicespecs/javamap",
+    "description": "Local, offline visualizer for Java code: class dependency graph, call trees, sequence diagrams and entry points. Zero dependencies.",
+    "language": "JavaScript"
+  },
+  {
+    "name": "ddd-reference",
+    "html_url": "https://github.com/choicespecs/ddd-reference",
+    "live_url": "https://choicespecs.github.io/ddd-reference/",
+    "description": "A learning reference for domain-driven UI: POJOs described by Java annotations or JSON metadata generate the UI and REST API (Naked Objects pattern)",
+    "language": "Other"
+  },
+  {
+    "name": "choicespecssite",
+    "html_url": "https://github.com/choicespecs/choicespecssite",
+    "live_url": "https://www.choicespecs.com",
+    "description": "My personal website and portfolio",
+    "language": "Astro"
+  },
+  {
     "name": "java-file-upload-demo-application",
     "html_url": "https://github.com/choicespecs/java-file-upload-demo-application",
     "description": "Secure file upload/download app in Spring Boot 3 with JWT auth, chunked large-file uploads, MIME/zip-bomb scanning, ownership checks and account lockout.",
@@ -134,17 +173,17 @@
     "language": "MDX"
   },
   {
-    "name": "api-playground",
-    "html_url": "https://github.com/choicespecs/api-playground",
-    "description": "Lightweight Postman-style HTTP client in Go that runs as a native macOS app or from the terminal, with collections, variables and auth profiles, proxied locally to avoid CORS.",
-    "language": "HTML"
-  },
-  {
     "name": "database-learning-page",
     "html_url": "https://github.com/choicespecs/database-learning-page",
     "live_url": "https://choicespecs.github.io/database-learning-page/",
     "description": "Interactive database fundamentals guide with diagrams: ACID transactions, isolation levels, indexing, normalization, relationships, partitioning, replication and storage engines.",
     "language": "MDX"
+  },
+  {
+    "name": "api-playground",
+    "html_url": "https://github.com/choicespecs/api-playground",
+    "description": "Lightweight Postman-style HTTP client in Go that runs as a native macOS app or from the terminal, with collections, variables and auth profiles, proxied locally to avoid CORS.",
+    "language": "HTML"
   },
   {
     "name": "baby-reference-learning-page",
@@ -158,19 +197,6 @@
     "html_url": "https://github.com/choicespecs/kubernetes-learning-page",
     "live_url": "https://choicespecs.github.io/kubernetes-learning-page/",
     "description": "Interactive Kubernetes reference: clickable cluster diagram, component encyclopedia with YAML, kubectl cheat sheet, hands-on tutorial and troubleshooting guide.",
-    "language": "JavaScript"
-  },
-  {
-    "name": "choicespecssite",
-    "html_url": "https://github.com/choicespecs/choicespecssite",
-    "live_url": "https://www.choicespecs.com",
-    "description": "My personal website and portfolio",
-    "language": "Astro"
-  },
-  {
-    "name": "javamap",
-    "html_url": "https://github.com/choicespecs/javamap",
-    "description": "Local, offline visualizer for Java code: class dependency graph, call trees, sequence diagrams and entry points. Zero dependencies.",
     "language": "JavaScript"
   },
   {
