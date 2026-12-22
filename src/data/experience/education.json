@@ -1,0 +1,15 @@
+{
+  "title": "Education",
+  "schools": [
+    {
+      "school": "Georgia Institute of Technology",
+      "degree": "M.S. in Computer Science",
+      "graduated": "Aug 2025"
+    },
+    {
+      "school": "University of Georgia",
+      "degree": "B.S. in Computer Science",
+      "graduated": "May 2022"
+    }
+  ]
+}

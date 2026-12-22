@@ -8,6 +8,7 @@
                 <ul class="nav-menu-list">
                     <li><h4><a href="/">About Me</a></h4></li>
                     <li><h4><a href="/projects">Projects</a></h4></li>
+                    <li><h4><a href="/experience">Experience</a></h4></li>
                     <li><h4><a href="/assets/resume.pdf" target="_blank" rel="noopener">Resume</a></h4></li>
                 </ul>
             </nav>
@@ -24,6 +25,7 @@
                 <ul>
                     <li><h1><a @click="toggleMobileMenu" href="/">About Me</a></h1></li>
                     <li><h1><a @click="toggleMobileMenu" href="/projects">Projects</a></h1></li>
+                    <li><h1><a @click="toggleMobileMenu" href="/experience">Experience</a></h1></li>
                     <li><h1><a href="/assets/resume.pdf" target="_blank" rel="noopener">Resume</a></h1></li>
                 </ul>
             </nav>
@@ -63,6 +65,7 @@
 <style scoped>
     #navbar {
         height: 70px;
+        z-index: 100;
         width: 100%;
         background-color: var(--side-color);
         color: white;
@@ -170,6 +173,7 @@
         left: 0;
         right: 0;
         z-index: 999;
+        overflow-y: auto;
         transform: translateX(100%);
         transition: transform 250ms cubic-bezier(0.5, 0, 0.5, 1);
         display:flex;
@@ -191,6 +195,10 @@
         border-top: 2px solid white;
         border-bottom: 2px solid white;
         font-size: 20px;
+    }
+
+    .mobile-menu-list h1 {
+        font-size: clamp(2rem, 9vw, 3rem);
     }
 
     .mobile-menu-list ul li {
@@ -260,10 +268,7 @@
     }
 
 
-    @media screen and (min-width: 641px) {
-        #navbar {
-            z-index: 100;
-        }
+    @media screen and (min-width: 761px) {
         .hamburger-wrapper {
             display:none;
         }

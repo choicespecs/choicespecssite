@@ -1,0 +1,184 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.vue";
+import Footer from "../components/Footer.astro";
+import profile from "../data/experience/profile.json";
+import work from "../data/experience/work-experience.json";
+import education from "../data/experience/education.json";
+import skills from "../data/experience/skills.json";
+import credentials from "../data/experience/certifications.json";
+---
+
+<BaseLayout>
+    <Navbar client:load />
+    <main>
+        <header>
+            <div>
+                <p class="label">{profile.name} / {profile.role}</p>
+                <h1>{profile.title}</h1>
+                <p class="intro">{profile.summary}</p>
+            </div>
+            {profile.resumeUrl && (
+                <a href={profile.resumeUrl} download>{profile.resumeLabel} <span aria-hidden="true">↓</span></a>
+            )}
+        </header>
+
+        {work.jobs.length > 0 && (
+            <section>
+                <h2>{work.title}</h2>
+                {work.jobs.map(job => (
+                    <article>
+                        <div class="dates">{job.start} – {job.end}<br />{job.location}</div>
+                        <div>
+                            <h3>{job.company}</h3>
+                            <p class="role">{job.role}</p>
+                            <p>{job.responsibilities}</p>
+                            {job.accomplishments?.length > 0 && (
+                                <ul>
+                                    {job.accomplishments.map(item => (
+                                        <li>{item.split(/(\*\*.+?\*\*)/g).map((part, i) =>
+                                            i % 2 ? <strong>{part.slice(2, -2)}</strong> : part
+                                        )}</li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    </article>
+                ))}
+            </section>
+        )}
+
+        {skills.groups.length > 0 && (
+            <section>
+                <h2>{skills.title}</h2>
+                <dl>
+                    {skills.groups.map(group => (
+                        <>
+                            <dt>{group.category}</dt>
+                            <dd>{group.skills.join(", ")}</dd>
+                        </>
+                    ))}
+                </dl>
+            </section>
+        )}
+
+        {education.schools.length > 0 && (
+            <section>
+                <h2>{education.title}</h2>
+                <dl>
+                    {education.schools.map(entry => (
+                        <>
+                            <dt>{entry.school}</dt>
+                            <dd>{entry.degree}{entry.graduated && " · " + entry.graduated}</dd>
+                        </>
+                    ))}
+                </dl>
+            </section>
+        )}
+
+        {credentials.certifications.length > 0 && (
+            <section>
+                <h2>{credentials.title}</h2>
+                <dl>
+                    {credentials.certifications.map(cert => (
+                        <>
+                            <dt>{cert.issuer}</dt>
+                            <dd>{cert.name}</dd>
+                        </>
+                    ))}
+                </dl>
+            </section>
+        )}
+    </main>
+    <Footer />
+</BaseLayout>
+
+<style>
+    main {
+        width: min(90%, 980px);
+        margin: auto;
+        padding: 70px 0 5rem;
+        color: #424242;
+        line-height: 1.6;
+    }
+
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: clamp(2rem, 6vw, 4rem) 0;
+    }
+
+    h1, h3, strong, dt, .role { color: var(--ledger-text); }
+    h1 {
+        font-size: clamp(2.6rem, 8vw, 5rem);
+        line-height: 1.1;
+        letter-spacing: -.055em;
+        margin: .5rem 0 1rem;
+    }
+
+    .intro { max-width: 52ch; font-size: 1.125rem; }
+    a {
+        background: var(--button-color);
+        color: var(--side-color);
+        padding: .75rem 1.25rem;
+        border-radius: .35rem;
+        font-weight: bold;
+    }
+    a:hover { background: #ffcf67; }
+    a span { margin-left: .6rem; }
+    .label, h2, .dates { font-family: var(--ledger-font-mono); }
+    .label, h2 {
+        text-transform: uppercase;
+        font-size: .83rem;
+        letter-spacing: .1em;
+        color: var(--side-color);
+    }
+    h2 {
+        border-top: 1px solid #ccc;
+        padding: 1.5rem 0 2rem;
+    }
+    article {
+        display: grid;
+        grid-template-columns: 26% 1fr;
+    }
+    .dates { font-size: .875rem; color: #606060; padding-top: .25rem; }
+    article > div:last-child {
+        position: relative;
+        border-left: 2px solid #dedede;
+        padding: 0 0 3rem 2rem;
+    }
+    article:last-child > div:last-child { border-color: transparent; }
+    article > div:last-child::before {
+        content: "";
+        position: absolute;
+        left: -8px;
+        top: .45rem;
+        width: 10px;
+        height: 10px;
+        border: 2px solid var(--side-color);
+        border-radius: 50%;
+        background: white;
+    }
+    article:first-of-type > div:last-child::before {
+        background: var(--button-color);
+        box-shadow: 0 0 0 5px #fff2cf;
+    }
+    h3 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.025em; }
+    .role { margin: .2rem 0 1rem; font-weight: bold; }
+    ul { list-style: disc; padding-left: 1.2rem; }
+    li { margin-top: .75rem; padding-left: .25rem; }
+    li::marker { color: #a67000; }
+    dl { padding-bottom: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    dt { font-weight: bold; }
+
+    @media (max-width: 760px) {
+        article, dl { display: block; }
+        article { padding-left: .5rem; }
+        .dates { padding: 0 0 .5rem 1.4rem; }
+        article > div:last-child { padding: 0 0 2rem 1.3rem; }
+        dd { margin-bottom: 1rem; }
+    }
+</style>

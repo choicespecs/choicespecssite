@@ -1,0 +1,51 @@
+{
+  "title": "Technical skills",
+  "groups": [
+    {
+      "category": "Languages",
+      "skills": [
+        "Java",
+        "Python",
+        "Ruby",
+        "C",
+        "C++",
+        "SQL",
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "category": "Frameworks & libraries",
+      "skills": [
+        "React",
+        "Angular",
+        "AngularJS",
+        "Flask",
+        "Spring",
+        "Express",
+        "JUnit",
+        "jQuery"
+      ]
+    },
+    {
+      "category": "Databases",
+      "skills": [
+        "PostgreSQL",
+        "MySQL"
+      ]
+    },
+    {
+      "category": "Platforms & tools",
+      "skills": [
+        "AWS",
+        "Azure",
+        "Node.js",
+        "Docker",
+        "Git",
+        "Keycloak"
+      ]
+    }
+  ]
+}

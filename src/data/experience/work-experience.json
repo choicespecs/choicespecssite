@@ -1,0 +1,48 @@
+{
+  "title": "Career timeline",
+  "jobs": [
+    {
+      "company": "The Coca-Cola Company",
+      "role": "Software Engineer",
+      "start": "Oct 2026",
+      "end": "Present",
+      "location": "Atlanta, GA",
+      "responsibilities": "I develop software integrations.",
+      "accomplishments": []
+    },
+    {
+      "company": "NCR Voyix",
+      "role": "Software Engineer II",
+      "start": "Jun 2024",
+      "end": "Oct 2026",
+      "location": "Atlanta, GA",
+      "responsibilities": "Integrated AppCard Super J with the shopping cart so shoppers could apply coupons at checkout. Built the integration in Ruby and PostgreSQL.",
+      "accomplishments": [
+        "Built an AI tool that guided engineers from a Jira ticket through design, implementation and testing. After the team adopted it, each engineer completed **3 more tickets per sprint**.",
+        "Fixed **8+ recurring production defects** in the transaction log pipeline for military commissaries, including a duplicate promotion that caused $160 overcharges and an XML validation error that silently dropped audit records.",
+        "Resolved **10 support tickets per month**, including urgent issues with Uber, Mailgun and Fiserv integrations."
+      ]
+    },
+    {
+      "company": "Georgia Tech Research Institute",
+      "role": "Software Engineer",
+      "start": "Apr 2023",
+      "end": "May 2024",
+      "location": "Atlanta, GA",
+      "responsibilities": "Implemented access controls for a cloud API using Keycloak, LDAP and Java.",
+      "accomplishments": [
+        "Built bulk document deletion for a document library using Angular, Java and PostgreSQL. Tested features and fixed defects.",
+        "Evaluated Flask, Spring and Express for the cloud API’s middleware."
+      ]
+    },
+    {
+      "company": "Automatic Data Processing",
+      "role": "Associate Application Developer",
+      "start": "Aug 2022",
+      "end": "Mar 2023",
+      "location": "Alpharetta, GA",
+      "responsibilities": "Built a compliance service prototype with Java and AWS. Worked with the product owner and business teams to configure state-specific rules and documented requirements, performance and testing.",
+      "accomplishments": []
+    }
+  ]
+}
