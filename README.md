@@ -12,34 +12,38 @@ Personal portfolio website for Christopher Lee (Choice Specs), a full stack deve
 Introduction, a featured YouTube video, resume download, and links to GitHub, YouTube, and LinkedIn.
 
 ### Projects
-A filterable, paginated showcase of projects. Filter by language using the buttons at the top of the section. Each card links to the GitHub repo and live demo where available.
+The projects page reads [projects.json](src/data/projects.json) at build time. Edit these fields directly in GitHub and commit to `main` to publish changes.
 
-The layout adapts per device:
-
-| Device | Layout |
+| Field | Effect |
 |---|---|
-| Desktop | 3 cards per row |
-| iPad / Tablet | 2×2 grid (4 cards) |
-| Mobile | 1 card at a time with navigation arrows |
+| `category` | Use an exact name from [categories.json](src/data/categories.json) or `null` for automatic matching. |
+| `customDescription` | Override the GitHub description. Set to `null` to restore it. |
+| `hidden` | Set to `true` to omit the project from the page. The JSON remains public. |
+| `featured` | Set to `true` to pin the project above ordinary entries. Each group sorts by latest push. |
 
-When there are more projects than fit on one page, prev/next arrows and dot indicators appear automatically.
+New projects use automatic categorization. To enable it for an existing project, set `"category": null`. A manual category always takes priority. Otherwise the site checks GitHub topics like `developer-tools` in sidebar order, then applies the first matching `nameRules` entry in [categories.json](src/data/categories.json).
 
-To add a project, edit [`src/data/projects.json`](src/data/projects.json):
+| Repository name | Category |
+|---|---|
+| Contains the words `system-design`, including `twitter-system-design-learning-page` | System Design |
+| Ends in `learning-page`, `reference` or `field-guide` | Learning Reference |
+| Ends in `demo` | Demos |
+| Ends in `config` | Config |
+| Ends in `toolbox` | Developer Tools |
 
-```json
-{
-  "name": "my-project",
-  "html_url": "https://github.com/choicespecs/my-project",
-  "live_url": "https://choicespecs.github.io/my-project/",
-  "description": "What it does.",
-  "language": "TypeScript",
-  "topics": ["tag1", "tag2"]
-}
-```
+Names can use hyphens, underscores, dots or camel case. Unmatched projects appear under Uncategorized. The site calculates the category at build time so renames can change the result without overwriting manual edits.
 
-`live_url` is optional — omit it if there is no live demo. Language filter buttons are generated automatically from the `language` field.
+GitHub Actions checks public, non-fork repositories daily at 09:17 UTC. When data changes, the sync job commits the JSON and a read-only build job builds that revision for deployment. Pushes to `main` always deploy the checked-in data. Run the workflow manually on `main` to force a refresh and deployment. Branch rules must allow the workflow to push to `main`.
+
+Run `npm run sync:projects` locally with Node 22 to refresh the file. The sync owns all other fields and preserves edits by repository ID across renames. Deleted, transferred away or private repositories lose their entries and overrides on the next sync. The site's own push time is omitted to avoid repeated sync commits.
 
 ---
+
+## Security and crawling
+
+[robots.txt](public/robots.txt) asks all crawlers to skip the entire site, including the résumé PDF. Direct links remain public. HTML pages also request `noindex, nofollow`, but crawlers blocked by robots.txt cannot read those directives. URLs may still appear in search results. It cannot enforce access restrictions or cover files served by GitHub or other domains. Keep confidential data out of the public repository and site.
+
+Only the main-branch sync job has repository write permission. Manual runs on main also retry deployment after a failed build. The Pages job alone receives deployment permissions.
 
 ## Built With
 

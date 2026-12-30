@@ -22,14 +22,15 @@ Two-page Astro site deployed to GitHub Pages at `https://www.choicespecs.com`.
 
 **Pages:**
 - `src/pages/index.astro` — About Me. Renders `Navbar`, `Header`, `Footer`.
-- `src/pages/projects.astro` — Projects. A personal reference tool (not a portfolio showcase) for finding repos on `github.com/choicespecs` by category, language, or search. Fetches live repo data at build time and renders `Navbar`, `CategorySidebar`, `RepoLedger`, `Footer`.
+- `src/pages/projects.astro` — Projects. A personal reference tool (not a portfolio showcase) for finding repos on `github.com/choicespecs` by category, language, or search. Reads projects.json at build time and renders `Navbar`, `CategorySidebar`, `RepoLedger`, `Footer`.
 
 **Data layer — edit JSON files to update content:**
-- `src/data/categories.json` — hand-maintained. `repoCategories` maps `repo-name` → one category name (one category per repo). `categoryOrder` is the ordered list of valid categories with a hex `color` each, used for the sidebar dot/left-bar color and rendered in that order. Any repo missing from `repoCategories` falls into an "Uncategorized" bucket automatically — check this bucket after adding new GitHub repos, since they won't be categorized until added here.
-- `src/data/repos-cache.json` — auto-written fallback snapshot, do not hand-edit. `src/lib/fetchRepos.js` overwrites it after every successful build-time GitHub API fetch and reads from it only if that fetch fails (e.g. CI has no network access), so a build never breaks on a flaky API call.
+- `src/data/categories.json` defines sidebar order and colors. Manual categories take priority over GitHub topics, then ordered nameRules, then Uncategorized.
+- `src/data/projects.json` stores public projects. Only edit category, hidden, featured and customDescription by hand. See README for sync behavior.
+
 - `src/data/social.json` — social links shown in the navbar mobile menu, header, and footer.
 
-**Repo fetching (`src/lib/fetchRepos.js`):** Build-time-only, called from `projects.astro` frontmatter. Hits the unauthenticated GitHub REST API (`api.github.com/users/choicespecs/repos`) — public repos only, no token needed. Excludes forks. Maps `homepage` → `live_url`. Resolves the cache path via `process.cwd()`, not `import.meta.url` — the latter breaks once Astro bundles this module into `dist/entry.mjs`, since the bundled file's location no longer matches its source location.
+**Project sync** runs via `npm run sync:projects` daily at 09:17 UTC and on manual workflow runs. Astro builds use the checked-in snapshot.
 
 **Projects layout (`CategorySidebar.astro` + `RepoLedger.astro`):**
 - `CategorySidebar` renders category filter buttons with live repo counts; collapses from a vertical sidebar to a horizontal scrollable chip strip below 641px via a `max-width: 640px` media query in the same component (no separate mobile markup).

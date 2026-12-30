@@ -4,23 +4,26 @@ import Navbar from "../components/Navbar.vue";
 import CategorySidebar from "../components/CategorySidebar.astro";
 import RepoLedger from "../components/RepoLedger.astro";
 import Footer from "../components/Footer.astro";
-import { fetchRepos } from "../lib/fetchRepos.js";
+import { projectCategory } from "../lib/projectCategory.mjs";
+import projects from "../data/projects.json";
 import categoriesData from "../data/categories.json";
 
 const githubLink = "https://github.com/choicespecs";
 const githubLogo = "https://choicespecs-website.s3.us-east-2.amazonaws.com/github.png";
 
-const rawRepos = await fetchRepos();
-
-const colorFor = (categoryName) => {
-    const known = categoriesData.categoryOrder.find((c) => c.name === categoryName);
-    return known ? known.color : categoriesData.uncategorizedColor;
-};
-
-const repos = rawRepos.map((r) => {
-    const category = categoriesData.repoCategories[r.name] || "Uncategorized";
-    return { ...r, category, categoryColor: colorFor(category) };
-});
+const repos = projects
+    .filter(project => !project.hidden)
+    .map(project => {
+        const match = projectCategory(project, categoriesData);
+        return {
+            ...project,
+            description: project.customDescription ?? project.description,
+            category: match?.name ?? "Uncategorized",
+            categoryColor: match?.color ?? categoriesData.uncategorizedColor,
+        };
+    })
+    .sort((a, b) => Number(b.featured) - Number(a.featured)
+        || (b.pushed_at || "").localeCompare(a.pushed_at || ""));
 
 const categoryCounts = {};
 repos.forEach((r) => {
