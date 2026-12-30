@@ -33,7 +33,7 @@ New projects use automatic categorization. To enable it for an existing project,
 
 Names can use hyphens, underscores, dots or camel case. Unmatched projects appear under Uncategorized. The site calculates the category at build time so renames can change the result without overwriting manual edits.
 
-GitHub Actions checks public, non-fork repositories daily at 09:17 UTC. When data changes, the sync job commits the JSON and a read-only build job builds that revision for deployment. Pushes to `main` always deploy the checked-in data. Run the workflow manually on `main` to force a refresh and deployment. Branch rules must allow the workflow to push to `main`.
+GitHub Actions checks public, non-fork repositories hourly at 17 minutes past the hour (UTC). When data changes, the sync job commits the JSON and a read-only build job builds that revision for deployment. Pushes to `main` always deploy the checked-in data. Run the workflow manually on `main` to force a refresh and deployment. Branch rules must allow the workflow to push to `main`.
 
 Run `npm run sync:projects` locally with Node 22 to refresh the file. The sync owns all other fields and preserves edits by repository ID across renames. Deleted, transferred away or private repositories lose their entries and overrides on the next sync. The site's own push time is omitted to avoid repeated sync commits.
 
