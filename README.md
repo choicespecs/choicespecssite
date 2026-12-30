@@ -41,6 +41,17 @@ Run `npm run sync:projects` locally with Node 22 to refresh the file. The sync o
 
 ## Security and crawling
 
+### Credentials
+
+The project sync reads public data without a token. GitHub Actions supplies a temporary token for the push step. No personal token is required for the site.
+
+- For local GitHub access, use `gh auth login` with the browser and check `gh auth status` for keyring storage.
+- For a future integration, keep local values in a password manager or an ignored `.env.local`. Commit only placeholders in `.env.example`.
+- For CI, use `gh secret set NAME --repo choicespecs/choicespecssite` and enter the value at the prompt. Pass it only to the step that needs it.
+- Keep secrets out of `PUBLIC_` variables, client code, generated HTML, project JSON and logs. GitHub Pages serves static files publicly.
+
+### Site access
+
 [robots.txt](public/robots.txt) asks all crawlers to skip the entire site, including the résumé PDF. Direct links remain public. HTML pages also request `noindex, nofollow`, but crawlers blocked by robots.txt cannot read those directives. URLs may still appear in search results. It cannot enforce access restrictions or cover files served by GitHub or other domains. Keep confidential data out of the public repository and site.
 
 Only the main-branch sync job has repository write permission. Manual runs on main also retry deployment after a failed build. The Pages job alone receives deployment permissions.
