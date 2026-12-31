@@ -31,6 +31,8 @@ jobs:
       # No dependency installation or site build in the write-enabled job.
       - name: Refresh public projects
         id: refresh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           node scripts/sync-projects.mjs
           if git diff --quiet -- src/data/projects.json; then

@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navbar from "../components/Navbar.vue";
 import CategorySidebar from "../components/CategorySidebar.astro";
+import ProjectGroup from "../components/ProjectGroup.astro";
 import RepoLedger from "../components/RepoLedger.astro";
 import Footer from "../components/Footer.astro";
 import { projectCategory } from "../lib/projectCategory.mjs";
@@ -22,7 +23,7 @@ const repos = projects
             categoryColor: match?.color ?? categoriesData.uncategorizedColor,
         };
     })
-    .sort((a, b) => Number(b.featured) - Number(a.featured)
+    .sort((a, b) => (a.pinOrder ?? Infinity) - (b.pinOrder ?? Infinity)
         || (b.pushed_at || "").localeCompare(a.pushed_at || ""));
 
 const categoryCounts = {};
@@ -112,9 +113,10 @@ const languages = ["All", ...Array.from(new Set(repos.map((r) => r.language))).s
                     <img src={githubLogo} alt="GitHub">
                 </a>
             </header>
+            <ProjectGroup id="pinned-projects" title="Pinned projects" items={repos.filter(repo => repo.featured)} />
             <div class="ledger-layout">
                 <CategorySidebar categories={categories} totalCount={repos.length} />
-                <RepoLedger repos={repos} languages={languages} />
+                <RepoLedger repos={repos.filter(repo => !repo.featured)} languages={languages} />
             </div>
         </section>
     </main>

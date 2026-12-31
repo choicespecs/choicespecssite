@@ -1,6 +1,6 @@
 ---
+import ProjectGroup from "./ProjectGroup.astro";
 const { repos, languages } = Astro.props;
-// repos: [{ name, html_url, live_url, description, language, category, categoryColor }]
 ---
 
 <style>
@@ -66,99 +66,6 @@ const { repos, languages } = Astro.props;
         color: var(--ledger-side);
     }
 
-    .ledger-rows {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .ledger-row {
-        display: flex;
-        align-items: stretch;
-        border-bottom: 1px solid var(--ledger-border);
-        transition: background-color 0.1s ease;
-    }
-
-    .ledger-row:last-child {
-        border-bottom: none;
-    }
-
-    .ledger-row:hover {
-        background-color: var(--ledger-row-hover);
-    }
-
-    .ledger-row[hidden] {
-        display: none;
-    }
-
-    .row-cat-bar {
-        width: 3px;
-        flex-shrink: 0;
-        background-color: var(--row-cat-color, transparent);
-    }
-
-    .row-main {
-        flex: 1;
-        min-width: 0;
-        padding: 0.6em 1em;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-    }
-
-    .row-name-line {
-        display: flex;
-        align-items: center;
-        gap: 0.4em;
-    }
-
-    .row-name {
-        font-family: var(--ledger-font-mono);
-        font-size: 15px;
-        font-weight: 600;
-        color: var(--ledger-text);
-    }
-
-    .row-name:hover {
-        text-decoration: underline;
-    }
-
-    .row-desc {
-        font-family: var(--ledger-font-sans);
-        font-size: 13px;
-        color: var(--ledger-text-secondary);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .row-meta {
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        gap: 0.8em;
-        padding: 0 1em;
-    }
-
-    .row-live {
-        font-size: 14px;
-        line-height: 1;
-        color: var(--ledger-text-secondary);
-    }
-
-    .row-live:hover {
-        color: var(--ledger-text);
-    }
-
-    .row-lang {
-        font-family: var(--ledger-font-mono);
-        font-size: 11px;
-        font-weight: 500;
-        text-transform: uppercase;
-        color: var(--ledger-text-secondary);
-        min-width: 4.5em;
-        text-align: right;
-    }
-
     .no-results {
         display: none;
         padding: 2em 1em;
@@ -213,11 +120,6 @@ const { repos, languages } = Astro.props;
         color: var(--ledger-text-secondary);
     }
 
-    @media screen and (min-width: 641px) {
-        .row-desc {
-            font-size: 13.5px;
-        }
-    }
 </style>
 
 <div class="ledger-panel">
@@ -233,31 +135,7 @@ const { repos, languages } = Astro.props;
         </div>
     </div>
 
-    <div class="ledger-rows" id="ledger-rows">
-        {repos.map((repo) => (
-            <div
-                class="ledger-row"
-                data-name={repo.name}
-                data-desc={repo.description}
-                data-language={repo.language}
-                data-category={repo.category}
-            >
-                <span class="row-cat-bar" style={`--row-cat-color: ${repo.categoryColor}`}></span>
-                <div class="row-main">
-                    <div class="row-name-line">
-                        <a class="row-name" href={repo.html_url} target="_blank" rel="noopener">{repo.name}</a>
-                        {repo.live_url && (
-                            <a class="row-live" href={repo.live_url} target="_blank" rel="noopener" aria-label={`Live demo for ${repo.name}`}>&#8599;</a>
-                        )}
-                    </div>
-                    {repo.description && <p class="row-desc">{repo.description}</p>}
-                </div>
-                <div class="row-meta">
-                    <span class="row-lang">{repo.language}</span>
-                </div>
-            </div>
-        ))}
-    </div>
+    <ProjectGroup id="ledger-rows" title="Other projects" items={repos} />
 
     <p class="no-results" id="no-results">no repos found</p>
 
@@ -272,7 +150,11 @@ const { repos, languages } = Astro.props;
     function initLedger() {
         var PAGE_SIZE = 15;
 
-        var rows = Array.from(document.querySelectorAll('.ledger-row'));
+        var pins = document.getElementById('pinned-projects');
+        var other = document.getElementById('ledger-rows');
+        if (!pins || !other) return;
+        var pinnedRows = Array.from(pins.querySelectorAll('.ledger-row'));
+        var rows = Array.from(other.querySelectorAll('.ledger-row'));
         var noResults = document.getElementById('no-results');
         var searchInput = document.getElementById('repo-search');
         var langChips = Array.from(document.querySelectorAll('#language-filter .filter-chip'));
@@ -313,7 +195,14 @@ const { repos, languages } = Astro.props;
         }
 
         function render() {
+            var pinnedMatches = pinnedRows.filter(matches);
+            pinnedRows.forEach(function(row) {
+                row.toggleAttribute('hidden', !pinnedMatches.includes(row));
+            });
+            pins.hidden = pinnedMatches.length === 0;
+
             var eligible = rows.filter(matches);
+            other.hidden = eligible.length === 0;
             var pages = Math.max(1, Math.ceil(eligible.length / PAGE_SIZE));
             if (currentPage >= pages) currentPage = pages - 1;
 
@@ -327,7 +216,7 @@ const { repos, languages } = Astro.props;
                 row.removeAttribute('hidden');
             });
 
-            if (eligible.length === 0) {
+            if (pins.hidden && other.hidden) {
                 updateNoResultsText();
                 noResults.classList.add('visible');
             } else {

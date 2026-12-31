@@ -6,6 +6,34 @@ const byId = new Map(previous.map(project => [project.id, project]));
 const headers = { Accept: 'application/vnd.github+json' };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
+const pinOrder = new Map();
+if (process.env.GITHUB_TOKEN) {
+  const response = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: { ...headers, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      query: `{ user(login: "choicespecs") {
+        pinnedItems(first: 6, types: [REPOSITORY]) {
+          nodes { ... on Repository { databaseId } }
+        }
+      } }`,
+    }),
+  });
+  if (!response.ok) throw new Error(`GitHub pins request failed with ${response.status}`);
+  const result = await response.json();
+  const pins = result.data?.user?.pinnedItems?.nodes;
+  if (result.errors?.length || !Array.isArray(pins) ||
+      pins.some(pin => !Number.isSafeInteger(pin?.databaseId))) {
+    throw new Error('Invalid GitHub pins response');
+  }
+  pins.forEach((pin, index) => pinOrder.set(pin.databaseId, index + 1));
+} else {
+  console.warn('No GITHUB_TOKEN supplied. Keeping existing profile pins.');
+  for (const project of previous) {
+    if (project.pinOrder) pinOrder.set(project.id, project.pinOrder);
+  }
+}
+
 // Fetch every page before replacing the snapshot. A failed request leaves it intact.
 const projects = [];
 const seen = new Set();
@@ -38,7 +66,8 @@ for (let page = 1; ; page++) {
       category: old?.category ?? null,
       customDescription: old?.customDescription ?? null,
       hidden: old?.hidden ?? false,
-      featured: old?.featured ?? false,
+      featured: pinOrder.has(repo.id),
+      pinOrder: pinOrder.get(repo.id),
     });
   }
   if (repos.length < 100) break;

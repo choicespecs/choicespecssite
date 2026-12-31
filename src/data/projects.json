@@ -389,7 +389,8 @@
     "category": "Demos",
     "customDescription": null,
     "hidden": false,
-    "featured": false
+    "featured": true,
+    "pinOrder": 2
   },
   {
     "id": 1202809626,
@@ -542,7 +543,8 @@
     "category": "Developer Tools",
     "customDescription": null,
     "hidden": false,
-    "featured": false
+    "featured": true,
+    "pinOrder": 3
   },
   {
     "id": 1347215424,
@@ -876,7 +878,8 @@
     "category": "Learning Reference",
     "customDescription": null,
     "hidden": false,
-    "featured": false
+    "featured": true,
+    "pinOrder": 1
   },
   {
     "id": 1228881188,
@@ -936,7 +939,8 @@
     "category": "Developer Tools",
     "customDescription": null,
     "hidden": false,
-    "featured": false
+    "featured": true,
+    "pinOrder": 4
   },
   {
     "id": 288697812,

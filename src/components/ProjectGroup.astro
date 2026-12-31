@@ -1,0 +1,179 @@
+---
+const { id, title, items } = Astro.props;
+---
+
+<style>
+    .ledger-rows {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ledger-row {
+        display: flex;
+        align-items: stretch;
+        border-bottom: 1px solid var(--ledger-border);
+        transition: background-color 0.1s ease;
+    }
+
+    .ledger-row:last-child {
+        border-bottom: none;
+    }
+
+    .ledger-row:hover {
+        background-color: var(--ledger-row-hover);
+    }
+
+    .ledger-row[hidden] {
+        display: none;
+    }
+
+    .row-cat-bar {
+        width: 3px;
+        flex-shrink: 0;
+        background-color: var(--row-cat-color, transparent);
+    }
+
+    .row-main {
+        flex: 1;
+        min-width: 0;
+        padding: 0.6em 1em;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .row-name-line {
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+    }
+
+    .row-name {
+        font-family: var(--ledger-font-mono);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ledger-text);
+    }
+
+    .project-group h2 {
+        margin: 0;
+        padding: 1em;
+        font: 600 15px var(--ledger-font-mono);
+        color: var(--ledger-text);
+    }
+
+    #pinned-projects {
+        margin-bottom: 1.5em;
+    }
+
+    #pinned-projects h2 {
+        padding: 0 0 0.8em;
+    }
+
+    #pinned-projects .ledger-rows {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75em;
+    }
+
+    @media (max-width: 760px) {
+        #pinned-projects .ledger-rows { grid-template-columns: 1fr; }
+    }
+
+    #pinned-projects .ledger-row {
+        background-color: var(--ledger-bg);
+        border: 1px solid var(--ledger-border);
+        border-radius: var(--ledger-radius);
+        overflow: hidden;
+    }
+
+    #pinned-projects .row-desc {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .row-name {
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 540px) {
+        .row-meta { padding: 0 0.5em; }
+        .row-main { padding: 0.6em; }
+    }
+
+    .row-name:hover {
+        text-decoration: underline;
+    }
+
+    .row-desc {
+        font-family: var(--ledger-font-sans);
+        font-size: 13px;
+        color: var(--ledger-text-secondary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .row-meta {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.8em;
+        padding: 0 1em;
+    }
+
+    .row-live {
+        font-size: 14px;
+        line-height: 1;
+        color: var(--ledger-text-secondary);
+    }
+
+    .row-live:hover {
+        color: var(--ledger-text);
+    }
+
+    .row-lang {
+        font-family: var(--ledger-font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        color: var(--ledger-text-secondary);
+        min-width: 4.5em;
+        text-align: right;
+    }
+
+    @media screen and (min-width: 641px) {
+        .row-desc {
+            font-size: 13.5px;
+        }
+    }
+</style>
+
+<section class="project-group" id={id} hidden={!items.length}>
+    <h2>{title}</h2>
+    <div class="ledger-rows">
+        {items.map((repo) => (
+            <div
+                class="ledger-row"
+                data-name={repo.name}
+                data-desc={repo.description}
+                data-language={repo.language}
+                data-category={repo.category}
+            >
+                <span class="row-cat-bar" style={`--row-cat-color: ${repo.categoryColor}`}></span>
+                <div class="row-main">
+                    <div class="row-name-line">
+                        <a class="row-name" href={repo.html_url} target="_blank" rel="noopener">{repo.name}</a>
+                        {repo.live_url && (
+                            <a class="row-live" href={repo.live_url} target="_blank" rel="noopener" aria-label={`Live demo for ${repo.name}`}>&#8599;</a>
+                        )}
+                    </div>
+                    {repo.description && <p class="row-desc">{repo.description}</p>}
+                </div>
+                <div class="row-meta">
+                    <span class="row-lang">{repo.language}</span>
+                </div>
+            </div>
+        ))}
+    </div>
+</section>
