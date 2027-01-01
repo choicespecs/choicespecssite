@@ -35,7 +35,7 @@
     "description": "Lightweight Postman-style HTTP client in Go that runs as a native macOS app or from the terminal, with collections, variables and auth profiles, proxied locally to avoid CORS.",
     "language": "HTML",
     "topics": [],
-    "pushed_at": "2026-12-31T00:03:10Z",
+    "pushed_at": "2027-01-01T04:15:39Z",
     "category": "Developer Tools",
     "customDescription": null,
     "hidden": false,
@@ -874,7 +874,7 @@
       "patterns",
       "typescript"
     ],
-    "pushed_at": "2026-12-30T13:46:23Z",
+    "pushed_at": "2027-01-01T02:25:42Z",
     "category": "Learning Reference",
     "customDescription": null,
     "hidden": false,
